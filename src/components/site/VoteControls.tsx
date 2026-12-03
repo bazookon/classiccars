@@ -49,28 +49,26 @@ export function VoteDock({
   const canVote = open && unlocked;
 
   return (
-    <aside className="vote-dock" aria-label="Votación">
-      <div className="vote-dock-copy">
+    <aside className="vote-card" aria-label="Votación">
+      <div>
         <strong>
           {brand} {model}
         </strong>
-        <span className="vote-dock-meta">
+        <p className="vote-card-meta">
           <b>{year}</b>
-          {owner.trim() ? <em>{owner}</em> : null}
-        </span>
+          {owner.trim() ? <span>{owner}</span> : null}
+        </p>
       </div>
-      <p className="vote-dock-note" id="vote-note">
+      {canVote ? (
+        <VoteButton vehicleId={vehicleId} selected={selected} />
+      ) : (
+        <button type="button" className="button primary" disabled aria-describedby="vote-note">
+          Votar
+        </button>
+      )}
+      <p className="vote-card-note" id="vote-note">
         {note}
       </p>
-      <div className="vote-dock-action">
-        {canVote ? (
-          <VoteButton vehicleId={vehicleId} selected={selected} />
-        ) : (
-          <button type="button" className="button primary" disabled aria-describedby="vote-note">
-            Votar
-          </button>
-        )}
-      </div>
     </aside>
   );
 }
