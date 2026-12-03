@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import {
   ADMIN_COOKIE,
@@ -20,11 +20,19 @@ import type { ActionState } from "@/lib/types";
 import { createVehicle, deleteVehicle, getVehicle, updateVehicle, upsertImported } from "@/lib/vehicles";
 import { clearVotes, saveVote } from "@/lib/votes";
 
-function cookieOptions(maxAge: number) {
+async function cookieSecure() {
+  const forced = process.env.COOKIE_SECURE?.trim().toLowerCase();
+  if (forced === "1" || forced === "true") return true;
+  if (forced === "0" || forced === "false") return false;
+  const proto = (await headers()).get("x-forwarded-proto")?.split(",")[0]?.trim().toLowerCase();
+  return proto === "https";
+}
+
+async function cookieOptions(maxAge: number) {
   return {
     httpOnly: true,
     sameSite: "lax" as const,
-    secure: process.env.NODE_ENV === "production",
+    secure: await cookieSecure(),
     path: "/",
     maxAge,
   };
@@ -51,14 +59,14 @@ export async function login(_prev: ActionState, formData: FormData): Promise<Act
   const password = String(formData.get("password") || "");
   if (!(await passwordMatches(password))) return { error: "Contraseña incorrecta." };
   const jar = await cookies();
-  jar.set(ADMIN_COOKIE, await signSession(), cookieOptions(60 * 60 * 24 * 14));
+  jar.set(ADMIN_COOKIE, await signSession(), await cookieOptions(60 * 60 * 24 * 14));
   const next = String(formData.get("next") || "/admin");
   redirect(next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin");
 }
 
 export async function logout() {
   const jar = await cookies();
-  jar.delete(ADMIN_COOKIE);
+  jar.set(ADMIN_COOKIE, "", await cookieOptions(0));
   redirect("/admin/login");
 }
 
@@ -72,7 +80,7 @@ export async function castVote(_prev: ActionState, formData: FormData): Promise<
   let voterId = jar.get(VOTER_COOKIE)?.value;
   if (!voterId || !/^[0-9a-f-]{36}$/i.test(voterId)) {
     voterId = crypto.randomUUID();
-    jar.set(VOTER_COOKIE, voterId, cookieOptions(60 * 60 * 24 * 60));
+    jar.set(VOTER_COOKIE, voterId, await cookieOptions(60 * 60 * 24 * 60));
   }
   saveVote(voterId, vehicle.id);
   refresh(vehicle.slug);
@@ -85,7 +93,7 @@ export async function unlockEvent(_prev: ActionState, formData: FormData): Promi
   const code = String(formData.get("code") || "").trim();
   if (code !== settings.eventCode) return { error: "El código no coincide." };
   const jar = await cookies();
-  jar.set(GATE_COOKIE, await signGate(settings.eventCode), cookieOptions(60 * 60 * 24 * 2));
+  jar.set(GATE_COOKIE, await signGate(settings.eventCode), await cookieOptions(60 * 60 * 24 * 2));
   revalidatePath("/", "layout");
   return { ok: "Código aceptado. Ya puedes votar." };
 }

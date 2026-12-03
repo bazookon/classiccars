@@ -54,6 +54,7 @@ Photos are used as uploaded. Cut the car out (transparent PNG) before uploading.
    - `ADMIN_PASSWORD`
    - `SESSION_SECRET` (`openssl rand -hex 32`)
    - `DATA_DIR=/data`
+   - `COOKIE_SECURE=false` only when the public URL is plain HTTP and the proxy still reports HTTPS. Leave it unset otherwise.
 6. Mount a persistent volume on `/data`.
 7. Deploy. The start command is `next start -H 0.0.0.0`.
 
