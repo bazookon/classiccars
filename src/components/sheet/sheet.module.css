@@ -1,0 +1,482 @@
+.poster {
+  position: relative;
+  width: 1200px;
+  height: 1500px;
+  overflow: hidden;
+  color: #241c14;
+  background: #f4e7cc;
+  font-family: var(--font-serif), Georgia, serif;
+  box-shadow: inset 0 0 90px rgba(92, 58, 24, 0.08);
+}
+
+.texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: #f4e7cc;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 252, 245, 0.9), transparent 46%),
+    radial-gradient(ellipse at 100% 100%, rgba(146, 96, 42, 0.1), transparent 42%),
+    repeating-linear-gradient(0deg, rgba(90, 58, 24, 0.015) 0 1px, transparent 1px 3px);
+}
+
+.frame,
+.frameInner {
+  position: absolute;
+  pointer-events: none;
+  border-style: solid;
+  border-color: #122c4e;
+  z-index: 6;
+}
+
+.frame {
+  inset: 12px;
+  border-width: 3px;
+}
+
+.frameInner {
+  inset: 20px;
+  border-width: 1.5px;
+}
+
+.corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  z-index: 7;
+  border-color: #122c4e;
+  border-style: solid;
+}
+
+.cornerTl { top: 7px; left: 7px; border-width: 5px 0 0 5px; }
+.cornerTr { top: 7px; right: 7px; border-width: 5px 5px 0 0; }
+.cornerBl { bottom: 7px; left: 7px; border-width: 0 0 5px 5px; }
+.cornerBr { bottom: 7px; right: 7px; border-width: 0 5px 5px 0; }
+
+.flagCorner {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  width: 158px;
+  height: 112px;
+  z-index: 4;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.flagCorner img,
+.flagWave img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.flagWave {
+  position: absolute;
+  right: 14px;
+  bottom: 22px;
+  width: 246px;
+  height: 132px;
+  z-index: 6;
+  transform: rotate(-16deg);
+  transform-origin: 0% 78%;
+  filter: drop-shadow(0 8px 6px rgba(30, 20, 10, 0.3));
+  pointer-events: none;
+}
+
+.flagWave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.collectionLogo {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  width: 318px;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 4;
+}
+
+.region {
+  position: absolute;
+  top: 30px;
+  right: 28px;
+  width: 360px;
+  z-index: 4;
+  margin: 0;
+  text-align: right;
+  color: #122c4e;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.mapSlot {
+  position: absolute;
+  top: 58px;
+  right: 22px;
+  width: 372px;
+  height: 300px;
+  z-index: 4;
+}
+
+.mapSlot :global(.map-svg) {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mapSlot :global(.map-fallback) {
+  margin: 0;
+  text-align: right;
+  color: #122c4e;
+  font-weight: 700;
+}
+
+.brandLockup {
+  position: absolute;
+  left: 44px;
+  top: 156px;
+  width: 196px;
+  height: 112px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandLockup img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.monogram {
+  width: 92px;
+  height: 64px;
+  border: 3px solid #122c4e;
+  border-radius: 40px;
+  display: grid;
+  place-items: center;
+  color: #122c4e;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 800;
+  font-size: 22px;
+  background: rgba(255, 252, 245, 0.55);
+}
+
+.identity {
+  position: absolute;
+  left: 248px;
+  right: 400px;
+  top: 142px;
+  height: 200px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.brand,
+.model,
+.yearRow strong {
+  font-family: var(--font-display), Georgia, serif;
+  line-height: 0.9;
+  margin: 0;
+}
+
+.brand {
+  color: #122c4e;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.model {
+  color: #a41628;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.005em;
+  line-height: 0.86;
+}
+
+.yearRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.yearRow strong {
+  color: #122c4e;
+  font-weight: 800;
+  font-size: 56px;
+  line-height: 1;
+}
+
+.yearRow i {
+  width: 58px;
+  height: 8px;
+  border-top: 3px solid #a41628;
+  border-bottom: 3px solid #a41628;
+}
+
+.photoSlot {
+  position: absolute;
+  left: 44px;
+  top: 364px;
+  width: 640px;
+  height: 438px;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.photoSlot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 14px rgba(48, 32, 16, 0.32));
+}
+
+.photoEmpty {
+  width: 86%;
+  height: 62%;
+  border: 1.5px dashed rgba(18, 44, 78, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #122c4e;
+  text-align: center;
+  background: rgba(255, 252, 245, 0.35);
+}
+
+.photoEmpty strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+}
+
+.photoEmpty span {
+  font-size: 14px;
+}
+
+.overview {
+  position: absolute;
+  left: 700px;
+  top: 430px;
+  width: 456px;
+  height: 362px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+}
+
+.overview p,
+.legacy p {
+  margin: 10px 2px 0 0;
+  line-height: 1.32;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.specs,
+.performance,
+.legacy {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.specs {
+  left: 42px;
+  top: 818px;
+  width: 548px;
+  height: 492px;
+}
+
+.performance {
+  left: 612px;
+  top: 818px;
+  width: 546px;
+  height: 198px;
+}
+
+.legacy {
+  left: 612px;
+  top: 1030px;
+  width: 546px;
+  height: 280px;
+}
+
+.banner {
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+  flex: none;
+}
+
+.banner span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin-right: -16px;
+  padding: 0 18px 1px;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+  color: white;
+  font-family: var(--font-display), Georgia, serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.banner i {
+  width: 46px;
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.overviewBanner span { background: #a41628; }
+.overviewBanner i { background: #1d4e89; }
+.specsBanner span { background: #16386a; }
+.specsBanner i { background: #a41628; }
+.performanceBanner span { background: #16386a; }
+.performanceBanner i { background: #2aa0d0; }
+.legacyBanner span { background: #a41628; }
+.legacyBanner i { background: #1d4e89; }
+
+.rows {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 4px;
+  border: 1.5px solid rgba(18, 44, 78, 0.55);
+  padding: 0 8px;
+}
+
+.row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 28px minmax(128px, 46%) 1fr;
+  column-gap: 8px;
+  align-items: center;
+  border-bottom: 1px solid rgba(30, 36, 48, 0.16);
+  min-height: 0;
+}
+
+.row strong,
+.row span {
+  font-size: 19.5px;
+  line-height: 1.15;
+}
+
+.row strong {
+  font-weight: 800;
+  color: #122c4e;
+}
+
+.specs .row strong,
+.specs .row span {
+  font-size: 18.5px;
+}
+
+.row :global(.sheet-icon) {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #1a1a1a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note {
+  flex: none;
+  margin: 6px 0 0;
+  color: #241c14;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.legacyBody {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 8px;
+  align-items: center;
+  min-height: 0;
+  padding-top: 8px;
+}
+
+.laurels {
+  position: relative;
+  width: 126px;
+  height: 168px;
+}
+
+.laurelSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.laurelBadge {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #c6a15a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff 0%, #f4e7cc 72%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: #122c4e;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.laurelBadge img {
+  max-width: 78%;
+  max-height: 78%;
+  object-fit: contain;
+}
+
+.footerLines {
+  position: absolute;
+  left: 46px;
+  right: 30px;
+  bottom: 84px;
+  height: 32px;
+  z-index: 4;
+  background:
+    linear-gradient(#122c4e, #122c4e) 0 2px / 100% 6px no-repeat,
+    linear-gradient(#122c4e, #122c4e) 0 13px / 100% 2.5px no-repeat,
+    linear-gradient(#122c4e, #122c4e) 0 21px / 100% 6px no-repeat;
+}
+
+.footerLogo {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  width: 448px;
+  height: auto;
+  transform: translateX(-50%);
+  z-index: 5;
+}

@@ -1,0 +1,30 @@
+[
+  {
+    "brand": "Ford",
+    "model": "Mustang",
+    "year": 1966,
+    "country": "US",
+    "owner": "Nombre del propietario",
+    "unit": "",
+    "published": true,
+    "sort_order": 1,
+    "overview": "Texto de presentación, unas 65 a 85 palabras.",
+    "legacy": "Texto de legado, unas 45 a 60 palabras.",
+    "note": "Datos referenciales de fábrica; especificación exacta de la unidad por confirmar.",
+    "origin": "Estados Unidos",
+    "manufacturer": "Ford Motor Company",
+    "type": "Coupé deportivo",
+    "body": "Hardtop 2 puertas",
+    "seats": "4",
+    "drivetrain": "Motor delantero, tracción trasera",
+    "engine": "V8",
+    "displacement": "4.736 cm³",
+    "power": "200 HP a 4.400 rpm",
+    "transmission": "Automática de 3 velocidades",
+    "production": "1964 – 1973",
+    "wheelbase": "2.743 mm",
+    "height": "aprox. 1.295 mm",
+    "weight": "aprox. 1.300 kg",
+    "top_speed": "aprox. 180 km/h"
+  }
+]
