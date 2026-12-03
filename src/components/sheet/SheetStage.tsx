@@ -1,30 +1,18 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { domToPng } from "modern-screenshot";
 import { vehicleSlug } from "@/lib/slug";
 import type { SheetData } from "@/lib/types";
 import { SheetPoster } from "./SheetPoster";
 
 export function SheetStage({ data, download = false }: { data: SheetData; download?: boolean }) {
-  const frameRef = useRef<HTMLDivElement>(null);
   const posterRef = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.42);
-
-  useLayoutEffect(() => {
-    const frame = frameRef.current;
-    if (!frame) return;
-    const update = () => setScale(frame.clientWidth / 1200);
-    update();
-    const observer = new ResizeObserver(update);
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <div className="sheet-stage">
-      <div ref={frameRef} className="sheet-frame" style={{ height: 1500 * scale }}>
-        <div style={{ width: 1200, height: 1500, transform: `scale(${scale})`, transformOrigin: "top left" }}>
+      <div className="sheet-frame">
+        <div className="sheet-canvas">
           <div ref={posterRef}>
             <SheetPoster data={data} />
           </div>

@@ -86,7 +86,7 @@ export async function unlockEvent(_prev: ActionState, formData: FormData): Promi
   if (code !== settings.eventCode) return { error: "El código no coincide." };
   const jar = await cookies();
   jar.set(GATE_COOKIE, await signGate(settings.eventCode), cookieOptions(60 * 60 * 24 * 2));
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return { ok: "Código aceptado. Ya puedes votar." };
 }
 

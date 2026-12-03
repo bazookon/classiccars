@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SheetStage } from "@/components/sheet/SheetStage";
 import { PublicShell } from "@/components/site/PublicShell";
-import { VoteButton } from "@/components/site/VoteControls";
+import { EventCodeForm, VoteDock } from "@/components/site/VoteControls";
 import { currentChoice, votingAccess } from "@/lib/access";
 import { toSheetData } from "@/lib/types";
 import { getVehicleBySlug } from "@/lib/vehicles";
@@ -24,16 +24,22 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
   return (
     <PublicShell>
       <main className="site-main sheet-page">
-        <div className="sheet-toolbar">
-          <a className="back-link" href="/">
-            ← Exhibición
-          </a>
-          <div>
-            {vehicle.owner && <p className="card-owner">{vehicle.owner}</p>}
-            {access.open && access.unlocked && <VoteButton vehicleId={vehicle.id} selected={choice === vehicle.id} />}
-          </div>
-        </div>
-        <SheetStage data={toSheetData(vehicle)} download />
+        <a className="back-link" href="/">
+          ← Exhibición
+        </a>
+        {access.open && !access.unlocked && <EventCodeForm />}
+        <SheetStage data={toSheetData(vehicle)} />
+        <VoteDock
+          vehicleId={vehicle.id}
+          brand={vehicle.brand}
+          model={vehicle.model}
+          year={vehicle.year}
+          owner={vehicle.owner}
+          open={access.open}
+          unlocked={access.unlocked}
+          selected={choice === vehicle.id}
+          hasVote={choice !== null}
+        />
       </main>
     </PublicShell>
   );
