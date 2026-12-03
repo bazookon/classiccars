@@ -4,7 +4,11 @@ import { getCountry } from "@/lib/countries";
 import type { Vehicle } from "@/lib/types";
 import { mediaUrl } from "@/lib/types";
 
-const SPECS: { label: string; field: keyof Vehicle }[] = [
+type TextField = {
+  [Key in keyof Vehicle]: Vehicle[Key] extends string ? Key : never;
+}[keyof Vehicle];
+
+const SPECS: { label: string; field: TextField }[] = [
   { label: "Origen", field: "origin" },
   { label: "Fabricante", field: "manufacturer" },
   { label: "Tipo", field: "vehicleType" },
@@ -18,7 +22,7 @@ const SPECS: { label: string; field: keyof Vehicle }[] = [
   { label: "Producción del modelo", field: "production" },
 ];
 
-const PERFORMANCE: { label: string; field: keyof Vehicle }[] = [
+const PERFORMANCE: { label: string; field: TextField }[] = [
   { label: "Batalla", field: "wheelbase" },
   { label: "Altura", field: "height" },
   { label: "Peso", field: "weight" },
