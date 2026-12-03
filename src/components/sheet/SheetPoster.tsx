@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { findBrand } from "@/lib/brands";
 import { getCountry } from "@/lib/countries";
 import type { SheetData } from "@/lib/types";
@@ -145,7 +144,6 @@ export function SheetPoster({ data }: { data: SheetData }) {
   const note = data.note.trim() || DEFAULT_NOTE;
   const logoUrl = findBrand(data.brand)?.logo ?? null;
   const sheet = { ...data, origin: data.origin.trim() || country?.name || "" };
-  const flagClip = `wave-${useId().replace(/:/g, "")}`;
 
   return (
     <article className={styles.poster} lang="es">
@@ -220,24 +218,6 @@ export function SheetPoster({ data }: { data: SheetData }) {
 
       <div className={styles.footerLines} />
       <img className={styles.footerLogo} src="/brand/classiccars.png" alt="ClassicCars.cl" />
-      <div className={styles.flagWave}>
-        <svg viewBox="0 0 340 180" aria-hidden="true">
-          <defs>
-            <clipPath id={flagClip} clipPathUnits="userSpaceOnUse">
-              <path d="M6 62 C 62 34 108 92 168 58 C 228 24 278 62 334 36 L 328 118 C 274 148 224 102 164 136 C 104 170 58 122 8 146 Z" />
-            </clipPath>
-          </defs>
-          <image
-            href={`/flags/${data.countryCode.toLowerCase()}.svg`}
-            x="0"
-            y="6"
-            width="340"
-            height="170"
-            clipPath={`url(#${flagClip})`}
-            preserveAspectRatio="xMidYMid slice"
-          />
-        </svg>
-      </div>
     </article>
   );
 }
