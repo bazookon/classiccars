@@ -11,7 +11,7 @@ function LoginForm() {
   const [state, action, pending] = useActionState(login, null);
   return (
     <form className="login-card" action={action}>
-      <img src="/brand/historias.png" alt="Historias de Autos" width={280} height={120} />
+      <img className="login-mark" src="/brand/historias.png" alt="Historias de Autos" />
       <h1>Administración</h1>
       <input type="hidden" name="next" value={next} />
       <label className="field">
@@ -19,7 +19,7 @@ function LoginForm() {
         <input name="password" type="password" autoFocus required />
       </label>
       {state?.error && <p className="form-error">{state.error}</p>}
-      <button className="button primary" disabled={pending} style={{ marginTop: 16 }}>
+      <button className="button primary" disabled={pending}>
         {pending ? "Entrando…" : "Entrar"}
       </button>
     </form>
