@@ -16,6 +16,7 @@
 * { box-sizing: border-box; }
 
 html, body { margin: 0; padding: 0; }
+html { scrollbar-gutter: stable; }
 
 body {
   min-height: 100vh;
@@ -41,15 +42,19 @@ button, input, textarea, select { font: inherit; }
 }
 
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  width: min(1120px, calc(100% - 48px));
-  margin: 0 auto;
+  width: 100%;
+  margin: 0;
   min-height: 76px;
-  padding: 14px 0;
+  padding: 14px max(24px, calc((100% - 1120px) / 2));
   border-bottom: 1px solid var(--line);
+  background: #f4f1ea;
 }
 
 .topbar img.mark-classic { height: 36px; width: auto; display: block; }
@@ -74,13 +79,13 @@ button, input, textarea, select { font: inherit; }
 .topnav a:hover { background: rgba(18, 54, 92, 0.06); }
 
 .hero-band {
-  width: min(1120px, calc(100% - 48px));
+  width:100%;
   margin: 28px auto 32px;
   padding: 48px 32px 40px;
   text-align: center;
   color: var(--cream);
   background: var(--navy);
-  border-radius: 20px;
+  
 }
 
 .masthead {
@@ -159,7 +164,7 @@ button, input, textarea, select { font: inherit; }
 .vehicle-card {
   display: flex;
   flex-direction: column;
-  min-height: 100%;
+  height: 100%;
   padding: 12px;
   background: #fff;
   border: 1px solid rgba(18, 54, 92, 0.1);
@@ -175,15 +180,23 @@ button, input, textarea, select { font: inherit; }
 .card-link { text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 6px; flex: 1; }
 
 .card-photo {
+  position: relative;
   aspect-ratio: 4 / 3;
   border-radius: 12px;
   background: #efeae0;
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 
-.card-photo img { width: 100%; height: 100%; object-fit: contain; }
+.card-photo:not(:has(img)) {
+  display: grid;
+  place-items: center;
+}
+
+.car-photo {
+  object-fit: contain;
+  object-position: center;
+  background: #efeae0;
+}
 
 .card-photo span {
   font-family: var(--font-display), Georgia, serif;
@@ -191,8 +204,33 @@ button, input, textarea, select { font: inherit; }
   color: var(--navy);
 }
 
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.card-titles { flex: 1; min-width: 0; }
+
+.card-mark {
+  width: 56px;
+  height: 40px;
+  object-fit: contain;
+  flex: none;
+}
+
+.card-flag {
+  width: 56px;
+  height: 38px;
+  object-fit: cover;
+  flex: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgba(18, 54, 92, 0.15);
+}
+
 .brand-label {
-  margin: 8px 0 0;
+  margin: 0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
@@ -213,6 +251,7 @@ button, input, textarea, select { font: inherit; }
 .card-year, .card-owner { margin: 0; }
 
 .card-year {
+  margin-top: 4px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--gold-deep);
@@ -241,7 +280,7 @@ button, input, textarea, select { font: inherit; }
   border: 1px solid var(--gold);
 }
 
-.vehicle-card .vote-button { width: 100%; margin-top: 10px; }
+.vehicle-card .vote-button { width: 100%; margin-top: auto; }
 .vote-button:disabled, .button:disabled { opacity: 0.65; cursor: not-allowed; }
 .vote-button.is-selected:disabled { opacity: 1; cursor: default; }
 
@@ -370,16 +409,18 @@ button, input, textarea, select { font: inherit; }
 .vehicle-body { grid-area: body; display: grid; gap: 36px; min-width: 0; }
 
 .vehicle-photo {
+  position: relative;
   margin: 0;
-  min-height: 240px;
-  border-radius: 16px;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
   background: #efeae0;
-  display: grid;
-  place-items: center;
   overflow: hidden;
 }
 
-.vehicle-photo img { width: 100%; height: 420px; object-fit: contain; }
+.vehicle-photo:not(:has(img)) {
+  display: grid;
+  place-items: center;
+}
 
 .vehicle-photo figcaption {
   padding: 56px 20px;
@@ -646,7 +687,7 @@ table.list th { font-size: 12px; letter-spacing: 0.08em; text-transform: upperca
   }
   .topnav { justify-content: center; gap: 0; }
   .topnav a { font-size: 11px; letter-spacing: 0.05em; padding: 8px 6px; }
-  .topbar { width: min(1120px, calc(100% - 28px)); }
+  .topbar { width: 100%; padding-inline: 14px; }
   .site-main, .hero-band, .site-foot { width: min(1120px, calc(100% - 28px)); }
   .topnav { justify-content: center; gap: 0; }
   .topnav a { font-size: 13px; padding: 8px 8px; }
@@ -656,11 +697,66 @@ table.list th { font-size: 12px; letter-spacing: 0.08em; text-transform: upperca
   .login-card { padding: 28px 20px 24px; }
   .vehicle-hero { grid-template-columns: 1fr; }
   .vehicle-hero h1 { font-size: 40px; }
-  .vehicle-photo img { height: 220px; }
   .vehicle-section h2 { font-size: 24px; }
   .vehicle-copy { font-size: 17px; }
   .spec-row { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
   .perf-grid { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
   .gate { flex-direction: column; align-items: stretch; }
   .gate .field, .gate .button { width: 100%; }
+}
+
+:root {
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+  --duration-move: 400ms;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+::view-transition-old(.fade-out) {
+  animation: var(--duration-exit) ease-in fade reverse;
+}
+
+::view-transition-new(.fade-in) {
+  animation: var(--duration-enter) ease-out var(--duration-exit) both fade;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: var(--duration-move);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+::view-transition-image-pair(.morph),
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  animation: none;
+}
+
+::view-transition-new(.morph) {
+  opacity: 0;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
 }

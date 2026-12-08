@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { findBrand } from "@/lib/brands";
 import { getCountry } from "@/lib/countries";
+import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import type { Vehicle } from "@/lib/types";
-import { mediaUrl } from "@/lib/types";
 
 type TextField = {
   [Key in keyof Vehicle]: Vehicle[Key] extends string ? Key : never;
@@ -36,10 +36,18 @@ function text(value: string | number | null | undefined) {
 export function VehicleArticle({ vehicle, vote }: { vehicle: Vehicle; vote: ReactNode }) {
   const brand = findBrand(vehicle.brand);
   const country = getCountry(vehicle.countryCode);
-  const photo = mediaUrl(vehicle.photoPath);
+  const title = `${vehicle.brand} ${vehicle.model}`;
+  const photo = (
+    <VehiclePhoto
+      photoPath={vehicle.photoPath}
+      name={`car-${vehicle.id}`}
+      alt={title}
+      sizes="(max-width: 860px) 100vw, 720px"
+      priority
+    />
+  );
   const specs = SPECS.filter((row) => text(vehicle[row.field]));
   const performance = PERFORMANCE.filter((row) => text(vehicle[row.field]));
-  const title = `${vehicle.brand} ${vehicle.model}`;
 
   return (
     <div className="vehicle-layout">
@@ -66,7 +74,7 @@ export function VehicleArticle({ vehicle, vote }: { vehicle: Vehicle; vote: Reac
 
       <div className="vehicle-body">
         <figure className="vehicle-photo">
-          {photo ? <img src={photo} alt={title} /> : <figcaption>Fotografía de la unidad</figcaption>}
+          {photo ?? <figcaption>Fotografía de la unidad</figcaption>}
         </figure>
 
         {text(vehicle.overview) && (

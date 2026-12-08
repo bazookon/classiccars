@@ -1,4 +1,5 @@
-import { PublicShell } from "@/components/site/PublicShell";
+import { DirectionalTransition } from "@/components/site/DirectionalTransition";
+import { TransitionLink } from "@/components/site/TransitionLink";
 import { getCountry } from "@/lib/countries";
 import { getSettings } from "@/lib/settings";
 import { listVehicles } from "@/lib/vehicles";
@@ -15,7 +16,7 @@ export default function ResultsPage() {
   const leader = ranked[0] && (totals[ranked[0].id] ?? 0) > 0 ? ranked[0].id : null;
 
   return (
-    <PublicShell>
+    <DirectionalTransition>
       <section className="hero-band">
         <div className="masthead">
           <p className="kicker">Votación</p>
@@ -37,7 +38,7 @@ export default function ResultsPage() {
             {ranked.map((vehicle, index) => {
               const votes = totals[vehicle.id] ?? 0;
               return (
-                <a key={vehicle.id} className={vehicle.id === leader ? "rank-row leader" : "rank-row"} href={`/vehicles/${vehicle.slug}`}>
+                <TransitionLink key={vehicle.id} className={vehicle.id === leader ? "rank-row leader" : "rank-row"} href={`/vehicles/${vehicle.slug}`} types={["nav-forward"]}>
                   <b>{index + 1}</b>
                   <span>
                     <strong>
@@ -52,12 +53,12 @@ export default function ResultsPage() {
                     </div>
                   </span>
                   <em>{votes}</em>
-                </a>
+                </TransitionLink>
               );
             })}
           </section>
         )}
       </main>
-    </PublicShell>
+    </DirectionalTransition>
   );
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { VehicleArticle } from "@/components/site/VehicleArticle";
-import { PublicShell } from "@/components/site/PublicShell";
+import { DirectionalTransition } from "@/components/site/DirectionalTransition";
+import { TransitionLink } from "@/components/site/TransitionLink";
 import { EventCodeForm, VoteDock } from "@/components/site/VoteControls";
 import { currentChoice, votingAccess } from "@/lib/access";
 import { getVehicleBySlug } from "@/lib/vehicles";
@@ -21,11 +22,11 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
   const choice = await currentChoice();
 
   return (
-    <PublicShell>
+    <DirectionalTransition>
       <main className="site-main vehicle-page">
-        <a className="back-link" href="/">
+        <TransitionLink className="back-link" href="/" types={["nav-back"]}>
           ← Exhibición
-        </a>
+        </TransitionLink>
         {access.open && !access.unlocked && <EventCodeForm />}
         <VehicleArticle
           vehicle={vehicle}
@@ -44,6 +45,6 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
           }
         />
       </main>
-    </PublicShell>
+    </DirectionalTransition>
   );
 }

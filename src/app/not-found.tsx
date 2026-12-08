@@ -1,4 +1,5 @@
 import { PublicShell } from "@/components/site/PublicShell";
+import { TransitionLink } from "@/components/site/TransitionLink";
 
 export default function NotFound() {
   return (
@@ -7,7 +8,9 @@ export default function NotFound() {
         <section className="empty-state">
           <h2>Esa página no está.</h2>
           <p>
-            <a href="/">Volver a la exhibición</a>
+            <TransitionLink href="/" types={["nav-fade"]}>
+              Volver a la exhibición
+            </TransitionLink>
           </p>
         </section>
       </main>
