@@ -42,7 +42,6 @@ export function VehicleArticle({ vehicle, vote }: { vehicle: Vehicle; vote: Reac
       photoPath={vehicle.photoPath}
       name={`car-${vehicle.id}`}
       alt={title}
-      sizes="(max-width: 860px) 100vw, 720px"
       priority
     />
   );

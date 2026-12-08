@@ -2,17 +2,19 @@ import Image from "next/image";
 import { mediaUrl } from "@/lib/types";
 import { ViewTransition } from "@/components/site/view-transition";
 
+// The ficha column is the size that matters. The grid asks the server for
+// that same file so opening a car does not fetch a larger image.
+const photoSizes = "(max-width: 860px) 100vw, 780px";
+
 export function VehiclePhoto({
   photoPath,
   name,
   alt,
-  sizes,
   priority = false,
 }: {
   photoPath: string | null;
   name: string;
   alt: string;
-  sizes: string;
   priority?: boolean;
 }) {
   const src = mediaUrl(photoPath);
@@ -24,7 +26,7 @@ export function VehiclePhoto({
         src={src}
         alt={alt}
         fill
-        sizes={sizes}
+        sizes={photoSizes}
         priority={priority}
         style={{ objectFit: "contain", objectPosition: "center" }}
       />

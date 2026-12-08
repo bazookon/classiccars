@@ -157,7 +157,8 @@ button, input, textarea, select { font: inherit; }
 
 .vehicle-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  /* 320px floor: 3 cards fit in the 1120px column, a fourth wraps. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   gap: 18px;
 }
 
@@ -181,6 +182,7 @@ button, input, textarea, select { font: inherit; }
 
 .card-photo {
   position: relative;
+  width: 100%;
   aspect-ratio: 4 / 3;
   border-radius: 12px;
   background: #efeae0;
@@ -240,6 +242,8 @@ button, input, textarea, select { font: inherit; }
 
 .vehicle-card h2 {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
   font-family: var(--font-display), Georgia, serif;
   font-style: italic;
   font-weight: 800;
@@ -410,6 +414,7 @@ button, input, textarea, select { font: inherit; }
 
 .vehicle-photo {
   position: relative;
+  width: 100%;
   margin: 0;
   aspect-ratio: 4 / 3;
   border-radius: 12px;

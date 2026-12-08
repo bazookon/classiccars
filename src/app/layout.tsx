@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Playfair_Display, Source_Serif_4 } from "next/font/google";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const display = Playfair_Display({
@@ -23,6 +24,7 @@ const ui = Outfit({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "Historias de Autos",
     template: "%s · Historias de Autos",
