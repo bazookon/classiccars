@@ -30,6 +30,11 @@ export const metadata: Metadata = {
     template: "%s · Historias de Autos",
   },
   description: "Fichas y votación de la exhibición de autos clásicos.",
+  openGraph: {
+    siteName: "Historias de Autos",
+    locale: "es_CL",
+    type: "website",
+  },
 };
 
 export const dynamic = "force-dynamic";

@@ -5,13 +5,36 @@ import { DirectionalTransition } from "@/components/site/DirectionalTransition";
 import { TransitionLink } from "@/components/site/TransitionLink";
 import { EventCodeForm, VoteDock } from "@/components/site/VoteControls";
 import { currentChoice, votingAccess } from "@/lib/access";
+import { shareDescription, shareImagePath, shareTitle } from "@/lib/share";
 import { getVehicleBySlug } from "@/lib/vehicles";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const vehicle = getVehicleBySlug(slug);
-  if (!vehicle) return { title: "Auto" };
-  return { title: `${vehicle.brand} ${vehicle.model} ${vehicle.year}` };
+  if (!vehicle || !vehicle.published) return { title: "Auto", robots: { index: false, follow: false } };
+  const title = shareTitle(vehicle);
+  const description = shareDescription(vehicle);
+  const image = shareImagePath(vehicle.slug, vehicle.updatedAt);
+  return {
+    title,
+    description,
+    alternates: { canonical: `/vehicles/${vehicle.slug}` },
+    openGraph: {
+      title: `${title} · Historias de Autos`,
+      description,
+      url: `/vehicles/${vehicle.slug}`,
+      siteName: "Historias de Autos",
+      locale: "es_CL",
+      type: "website",
+      images: [{ url: image, width: 1200, height: 630, alt: title, type: "image/png" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${title} · Historias de Autos`,
+      description,
+      images: [image],
+    },
+  };
 }
 
 export default async function VehiclePage({ params }: { params: Promise<{ slug: string }> }) {

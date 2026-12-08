@@ -50,7 +50,7 @@ export default async function HomePage() {
                   photoPath={vehicle.photoPath}
                   name={`car-${vehicle.id}`}
                   alt=""
-                  priority={index < 3}
+                  priority={index < 2}
                 />
               );
               return (

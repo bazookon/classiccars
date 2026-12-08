@@ -157,8 +157,8 @@ button, input, textarea, select { font: inherit; }
 
 .vehicle-grid {
   display: grid;
-  /* 320px floor: 3 cards fit in the 1120px column, a fourth wraps. */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  /* 380px floor: two cards fit in the 1120px column, a third wraps. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
   gap: 18px;
 }
 
