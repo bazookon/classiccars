@@ -1,5 +1,5 @@
 import { DirectionalTransition } from "@/components/site/DirectionalTransition";
-import { TransitionLink } from "@/components/site/TransitionLink";
+import { RestoreHomeScroll, TransitionLink } from "@/components/site/TransitionLink";
 import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { EventCodeForm, VoteButton } from "@/components/site/VoteControls";
 import { currentChoice, votingAccess } from "@/lib/access";
@@ -17,6 +17,7 @@ export default async function HomePage() {
 
   return (
     <DirectionalTransition>
+      <RestoreHomeScroll />
       <section className="hero-band">
         <div className="masthead">
           <p className="kicker">Exhibición</p>
