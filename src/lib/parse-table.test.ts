@@ -45,6 +45,24 @@ test("brand sets the country unless the row names another one", () => {
   expect(assembled.input.origin).toBe("México");
 });
 
+test("catalog brands and Yugoslavia resolve", () => {
+  const seat = rowToInput(
+    { brand: "seat", model: "127", year: 1982, country: "ES" },
+    { defaultPublished: false, sortOrder: 1 },
+  );
+  if ("error" in seat) throw new Error(seat.error);
+  expect(seat.input.brand).toBe("SEAT");
+  expect(seat.input.countryCode).toBe("ES");
+
+  const zastava = rowToInput(
+    { brand: "Zastava", model: "1100", year: 1981, country: "YU" },
+    { defaultPublished: false, sortOrder: 2 },
+  );
+  if ("error" in zastava) throw new Error(zastava.error);
+  expect(zastava.input.countryCode).toBe("YU");
+  expect(zastava.input.origin).toBe("Yugoslavia");
+});
+
 test("unknown country is rejected", () => {
   const parsed = rowToInput({ brand: "Ford", model: "T", year: 1920, country: "Atlantis" }, { defaultPublished: false, sortOrder: 1 });
   expect("error" in parsed).toBe(true);

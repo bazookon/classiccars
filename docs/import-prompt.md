@@ -58,27 +58,31 @@ Tono de ficha de colección, no de anuncio. Tercera persona, sin signos de excla
 
 ## Marcas aceptadas
 
-Estados Unidos: Ford, Chevrolet, Cadillac, Chrysler, Dodge, Jeep, Lincoln.
+Estados Unidos: Ford, Chevrolet, Cadillac, Chrysler, Dodge, Jeep, Lincoln, Pontiac, Plymouth, Buick.
 
-Alemania: Audi, BMW, Mercedes-Benz, Opel, Porsche, Volkswagen.
+Alemania: Audi, BMW, Mercedes-Benz, Opel, Porsche, Volkswagen, Goggomobil.
 
-Francia: Bugatti, Citroën, Peugeot, Renault.
+Francia: Bugatti, Citroën, Peugeot, Renault, Simca.
 
-Japón: Honda, Mazda, Mitsubishi, Nissan, Subaru, Toyota.
+Japón: Honda, Mazda, Mitsubishi, Nissan, Datsun, Subaru, Toyota, Suzuki.
 
 Italia: Ferrari, Fiat, Lamborghini.
 
-Reino Unido: MINI, Rolls-Royce.
+Reino Unido: Austin, MINI, Rolls-Royce.
 
 Suecia: Volvo.
 
-También valen estos alias, pero escribe el nombre canónico: chevy, vw, mercedes, mb, citroen, mini, rolls royce.
+España: SEAT.
+
+Yugoslavia: Zastava.
+
+También valen estos alias, pero escribe el nombre canónico: chevy, vw, mercedes, mb, citroen, mini, rolls royce, seat, goggomobile.
 
 Si la marca no está en la lista, no la incluyas. Dila al final, fuera del JSON, en una sola línea que empiece por `OMITIDO:`.
 
 ## Países
 
-`US` Estados Unidos, `CA` Canadá, `MX` México, `AR` Argentina, `BR` Brasil, `CL` Chile, `DE` Alemania, `IT` Italia, `FR` Francia, `GB` Reino Unido, `SE` Suecia, `ES` España, `PT` Portugal, `NL` Países Bajos, `BE` Bélgica, `AT` Austria, `CH` Suiza, `JP` Japón, `KR` Corea del Sur, `AU` Australia, `NZ` Nueva Zelanda.
+`US` Estados Unidos, `CA` Canadá, `MX` México, `AR` Argentina, `BR` Brasil, `CL` Chile, `DE` Alemania, `IT` Italia, `FR` Francia, `GB` Reino Unido, `SE` Suecia, `ES` España, `PT` Portugal, `NL` Países Bajos, `BE` Bélgica, `AT` Austria, `CH` Suiza, `JP` Japón, `KR` Corea del Sur, `AU` Australia, `NZ` Nueva Zelanda, `YU` Yugoslavia.
 
 ## Ejemplo
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 72" role="img">
+  <title>Goggomobil</title>
+  <ellipse cx="84" cy="36" rx="80" ry="32" fill="#9d1c2b"/>
+  <ellipse cx="84" cy="36" rx="72" ry="25" fill="#f7f4ea"/>
+  <g fill="#9d1c2b">
+    <path d="M16 26h20v5H22v10h9v-4h5v9H16Z"/>
+    <path fill-rule="evenodd" d="M42 26h18v20H42Zm5 5h8v10h-8Z"/>
+    <path d="M66 26h20v5H72v10h9v-4h5v9H66Z"/>
+    <path d="M92 26h20v5H98v10h9v-4h5v9H92Z"/>
+    <path fill-rule="evenodd" d="M118 26h18v20h-18Zm5 5h8v10h-8Z"/>
+  </g>
+</svg>

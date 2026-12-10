@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 52" role="img">
+  <title>Austin</title>
+  <g fill="#c6a15b">
+    <path d="M34 16H10l6-3.2h18Z"/>
+    <path d="M34 26H2l6-3.2h26Z"/>
+    <path d="M34 36H10l6-3.2h18Z"/>
+    <path d="M134 16h24l-6-3.2h-18Z"/>
+    <path d="M134 26h32l-6-3.2h-26Z"/>
+    <path d="M134 36h24l-6-3.2h-18Z"/>
+  </g>
+  <rect x="30" y="10" width="108" height="32" rx="2" fill="#0c2340"/>
+  <g fill="#c6a15b">
+    <path fill-rule="evenodd" d="M40 36 46.2 16h3.2L55.6 36h-3.2l-.8-3h-5.2l-.8 3Zm5.2-6h3.8l-1.9-6.4Z"/>
+    <path d="M58 16h3.2v14.4c0 2.6 1.2 4 3.4 4s3.4-1.4 3.4-4V16H71v14.8c0 4.4-2.4 6.8-6.6 6.8-4.2 0-6.4-2.4-6.4-6.8Z"/>
+    <rect x="74" y="16" width="12" height="3.4"/>
+    <rect x="74" y="16" width="3.4" height="10"/>
+    <rect x="74" y="24.2" width="12" height="3.4"/>
+    <rect x="82.6" y="24.2" width="3.4" height="11.8"/>
+    <rect x="74" y="32.6" width="12" height="3.4"/>
+    <path d="M90 16h13v3.4h-4.8V36h-3.4V19.4H90Z"/>
+    <path d="M106 16h3.4V36H106Z"/>
+    <path d="M112 36V16h3.4l5.4 12V16H124v20h-3.4l-5.4-12V36Z"/>
+  </g>
+</svg>
