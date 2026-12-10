@@ -31,57 +31,83 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-      <main className="site-main">
-        {access.open && !access.unlocked && <EventCodeForm />}
-
-        {vehicles.length === 0 ? (
+      {access.open && !access.unlocked && (
+        <div className="site-main">
+          <EventCodeForm />
+        </div>
+      )}
+      {vehicles.length === 0 ? (
+        <main className="site-main">
           <section className="empty-state">
             <h2>Los autos aparecen aquí cuando se publican.</h2>
             <p>La colección todavía no está visible. El día del evento vas a poder ver cada ficha y votar.</p>
           </section>
-        ) : (
-          <section className="vehicle-grid">
-            {vehicles.map((vehicle, index) => {
-              const selected = choice === vehicle.id;
-              const brand = findBrand(vehicle.brand);
-              const country = getCountry(vehicle.countryCode) ?? getCountry(brand?.countryCode);
-              const photo = (
-                <VehiclePhoto
-                  photoPath={vehicle.photoPath}
-                  name={`car-${vehicle.id}`}
-                  alt=""
-                  priority={index < 2}
-                />
-              );
-              return (
-                <article key={vehicle.id} className={selected ? "vehicle-card is-choice" : "vehicle-card"}>
-                  <TransitionLink className="card-link" href={`/vehicles/${vehicle.slug}`} types={["nav-forward"]}>
-                    <div className="card-photo">{photo ?? <span>{vehicle.brand.slice(0, 1)}</span>}</div>
-                    <div className="card-head">
-                      {brand && <img className="card-mark" src={brand.logo} alt="" />}
-                      <div className="card-titles">
-                        <p className="brand-label">{vehicle.brand}</p>
-                        <h2>{vehicle.model}</h2>
-                        <p className="card-year">{vehicle.year}</p>
-                        {vehicle.owner && <p className="card-owner">{vehicle.owner}</p>}
+        </main>
+      ) : (
+        <main className="brochure">
+          {vehicles.map((vehicle, index) => {
+            const selected = choice === vehicle.id;
+            const brand = findBrand(vehicle.brand);
+            const country = getCountry(vehicle.countryCode) ?? getCountry(brand?.countryCode);
+            const href = `/vehicles/${vehicle.slug}`;
+            const overview = vehicle.overview.trim();
+            const flip = index % 2 === 1;
+            const photo = (
+              <VehiclePhoto
+                photoPath={vehicle.photoPath}
+                name={`car-${vehicle.id}`}
+                alt=""
+                priority={index < 2}
+              />
+            );
+            return (
+              <article
+                key={vehicle.id}
+                className={["brochure-band", flip && "is-flip", selected && "is-choice"].filter(Boolean).join(" ")}
+                style={{ zIndex: vehicles.length - index }}
+              >
+                <div className="brochure-sheet">
+                  <div className="sheet-photo">
+                    <TransitionLink className="sheet-photo-link" href={href} types={["nav-forward"]}>
+                      <div className="brochure-frame">{photo ?? <span>{vehicle.brand.slice(0, 1)}</span>}</div>
+                    </TransitionLink>
+                  </div>
+                  <div className="sheet-copy">
+                    <div className="sheet-sticky">
+                      <div className="sheet-head">
+                        {brand && <img className="card-mark" src={brand.logo} alt="" />}
+                        <div className="sheet-titles">
+                          <p className="brand-label">{vehicle.brand}</p>
+                          <h2>{vehicle.model}</h2>
+                          <p className="card-year">{vehicle.year}</p>
+                          {vehicle.owner && <p className="card-owner">{vehicle.owner}</p>}
+                        </div>
+                        {country && (
+                          <img
+                            className="card-flag"
+                            src={`/flags/${country.code.toLowerCase()}.svg`}
+                            alt={country.name}
+                          />
+                        )}
                       </div>
-                      {country && (
-                        <img
-                          className="card-flag"
-                          src={`/flags/${country.code.toLowerCase()}.svg`}
-                          alt={country.name}
-                        />
-                      )}
+                      <div className="sheet-actions">
+                        <TransitionLink className="sheet-more" href={href} types={["nav-forward"]}>
+                          Ver más
+                        </TransitionLink>
+                        {settings.showResults && <p className="card-count">{totals[vehicle.id] ?? 0} votos</p>}
+                        {access.open && access.unlocked && <VoteButton vehicleId={vehicle.id} selected={selected} />}
+                      </div>
                     </div>
-                    {settings.showResults && <p className="card-count">{totals[vehicle.id] ?? 0} votos</p>}
-                  </TransitionLink>
-                  {access.open && access.unlocked && <VoteButton vehicleId={vehicle.id} selected={selected} />}
-                </article>
-              );
-            })}
-          </section>
-        )}
-      </main>
+                    <p className={overview ? "sheet-overview" : "sheet-overview is-empty"}>
+                      {overview || "Este auto todavía no tiene presentación."}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </main>
+      )}
     </DirectionalTransition>
   );
 }
