@@ -11,11 +11,13 @@ export function VehiclePhoto({
   name,
   alt,
   priority = false,
+  objectPosition = "center",
 }: {
   photoPath: string | null;
   name: string;
   alt: string;
   priority?: boolean;
+  objectPosition?: string;
 }) {
   const src = mediaUrl(photoPath);
   if (!src) return null;
@@ -28,7 +30,7 @@ export function VehiclePhoto({
         fill
         sizes={photoSizes}
         priority={priority}
-        style={{ objectFit: "contain", objectPosition: "center" }}
+        style={{ objectFit: "contain", objectPosition }}
       />
     </ViewTransition>
   );
