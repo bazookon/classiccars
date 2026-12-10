@@ -1,5 +1,6 @@
 import { DirectionalTransition } from "@/components/site/DirectionalTransition";
 import { TransitionLink } from "@/components/site/TransitionLink";
+import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { getCountry } from "@/lib/countries";
 import { getSettings } from "@/lib/settings";
 import { listVehicles } from "@/lib/vehicles";
@@ -40,6 +41,15 @@ export default function ResultsPage() {
               return (
                 <TransitionLink key={vehicle.id} className={vehicle.id === leader ? "rank-row leader" : "rank-row"} href={`/vehicles/${vehicle.slug}`} types={["nav-forward"]}>
                   <b>{index + 1}</b>
+                  <span className="rank-photo">
+                    <VehiclePhoto
+                      photoPath={vehicle.photoPath}
+                      name={`car-${vehicle.id}`}
+                      alt=""
+                      priority={index < 2}
+                    />
+                    {!vehicle.photoPath && <span>{vehicle.brand.slice(0, 1)}</span>}
+                  </span>
                   <span>
                     <strong>
                       {vehicle.brand} {vehicle.model}

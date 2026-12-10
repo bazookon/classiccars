@@ -540,12 +540,28 @@ button, input, textarea, select { font: inherit; }
 .ranking { display: flex; flex-direction: column; }
 .rank-row {
   display: grid;
-  grid-template-columns: 36px 1fr auto;
-  gap: 12px;
+  grid-template-columns: 28px 132px minmax(0, 1fr) auto;
+  gap: 16px;
   align-items: center;
   text-decoration: none;
+  color: inherit;
+  cursor: pointer;
   padding: 14px 4px;
   border-bottom: 1px solid rgba(198, 161, 90, 0.65);
+}
+.rank-row:hover { background: rgba(255, 252, 246, 0.72); }
+.rank-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: transparent;
+  overflow: hidden;
+}
+.rank-photo .car-photo { background: transparent; }
+.rank-photo:not(:has(img)) { display: grid; place-items: center; }
+.rank-photo > span {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  color: var(--navy);
 }
 .rank-row strong { display: block; font-family: var(--font-display), Georgia, serif; font-size: 22px; color: var(--navy); }
 .rank-row small { display: block; margin-top: 2px; color: #4d4338; font-size: 14px; }
@@ -903,6 +919,8 @@ table.list th { font-size: 12px; letter-spacing: 0.08em; text-transform: upperca
   .topbar img.mark-classic { height: 28px; }
   .topbar img.mark-stories { height: 42px; }
   .hero-band { width: 100%; padding: 32px 18px 28px; margin-top: 0; }
+  .rank-row { grid-template-columns: 22px 88px minmax(0, 1fr) auto; gap: 10px; }
+  .rank-row strong { font-size: 18px; }
   .sheet-sticky { top: 76px; }
   .login-card { padding: 28px 20px 24px; }
   .vehicle-hero { grid-template-columns: 1fr; }
