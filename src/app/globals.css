@@ -339,10 +339,11 @@ button, input, textarea, select { font: inherit; }
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
-  background: #efeae0;
+  background: transparent;
   overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(92, 62, 24, 0.22);
 }
+
+.brochure-frame .car-photo { background: transparent; }
 
 .brochure-frame:not(:has(img)) { display: grid; place-items: center; }
 
