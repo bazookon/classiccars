@@ -63,6 +63,14 @@ test("catalog brands and Yugoslavia resolve", () => {
   expect(zastava.input.origin).toBe("Yugoslavia");
 });
 
+test("a fractional year is rejected", () => {
+  const parsed = rowToInput(
+    { brand: "Ford", model: "Mustang Convertible", year: 1964.5 },
+    { defaultPublished: false, sortOrder: 1 },
+  );
+  expect("error" in parsed).toBe(true);
+});
+
 test("unknown country is rejected", () => {
   const parsed = rowToInput({ brand: "Ford", model: "T", year: 1920, country: "Atlantis" }, { defaultPublished: false, sortOrder: 1 });
   expect("error" in parsed).toBe(true);

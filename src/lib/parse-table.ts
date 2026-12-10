@@ -19,14 +19,14 @@ const LIMITS: Record<string, number> = {
   seats: 20,
   drivetrain: 80,
   engine: 80,
-  displacement: 40,
-  power: 40,
+  displacement: 80,
+  power: 80,
   transmission: 80,
-  production: 40,
-  wheelbase: 40,
-  height: 40,
-  weight: 40,
-  topSpeed: 40,
+  production: 80,
+  wheelbase: 80,
+  height: 80,
+  weight: 80,
+  topSpeed: 80,
 };
 
 function normalizeKey(key: string) {
@@ -150,9 +150,9 @@ export function rowToInput(
   if (!brandText) return { error: "Falta la marca (brand)." };
   if (!brand) return { error: `Marca no reconocida (${brandText}). Elige una del catálogo.` };
   if (!model) return { error: "Falta el modelo (model)." };
-  const year = Number(String(yearText ?? "").replace(/[^\d]/g, ""));
-  if (!yearText || !Number.isInteger(year) || year < 1885 || year > 2035) {
-    return { error: "El año (year) tiene que estar entre 1885 y 2035." };
+  const year = Number(yearText);
+  if (!yearText || !/^\d+$/.test(yearText) || !Number.isInteger(year) || year < 1885 || year > 2035) {
+    return { error: "El año (year) tiene que ser un entero entre 1885 y 2035." };
   }
   if (!country) {
     return { error: `País no reconocido (${countryText || "vacío"}). Usa uno de: ${countryCodes()}.` };

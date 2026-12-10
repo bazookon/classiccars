@@ -16,7 +16,7 @@ Obligatorias:
 
 - `brand`: marca, exactamente como en el catálogo de abajo.
 - `model`: modelo, sin la marca y sin el año.
-- `year`: año de esa unidad, número entre 1885 y 2035.
+- `year`: año de esa unidad, entero entre 1885 y 2035. Un 1964½ se anota como 1964; el medio año va en `production`.
 
 Recomendadas:
 
@@ -48,7 +48,7 @@ Si un dato de fábrica no está confirmado, escribe `aprox.` o deja el campo vac
 
 ## Límites
 
-`brand` 40, `model` 48, `owner` 80, `unit` 40, `overview` 1200, `legacy` 800, `note` 280. El resto de los textos de ficha: 80, salvo `displacement`, `power`, `production`, `wheelbase`, `height`, `weight` y `top_speed`, que admiten 40. Máximo 80 autos.
+`brand` 40, `model` 48, `owner` 80, `unit` 40, `overview` 1200, `legacy` 800, `note` 280. El resto de los textos de ficha, incluida `power` y `production`, admite 80. Máximo 80 autos.
 
 La misma marca, modelo, año y unidad actualizan el auto si se vuelve a importar. No dupliques esa combinación.
 
