@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/site/BrandMark";
 import { getSettings } from "@/lib/settings";
 import { HomeLink, TransitionLink } from "@/components/site/TransitionLink";
 
@@ -6,7 +7,7 @@ export function SiteHeader() {
   return (
     <header className="topbar">
       <HomeLink>
-        <img className="mark-classic" src="/brand/classiccars.png" alt="ClassicCars.cl" />
+        <BrandMark className="mark-classic" name="classic" alt="ClassicCars.cl" sizes="120px" priority />
       </HomeLink>
       <nav className="topnav">
         <HomeLink>Exhibición</HomeLink>
@@ -14,7 +15,13 @@ export function SiteHeader() {
           Resultados
         </TransitionLink>
       </nav>
-      <img className="mark-stories" src="/brand/historias.png" alt={`${settings.eventTitle} en autoCity`} />
+      <BrandMark
+        className="mark-stories"
+        name="stories"
+        alt={`${settings.eventTitle} en autoCity`}
+        sizes="180px"
+        priority
+      />
     </header>
   );
 }

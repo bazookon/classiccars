@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { mediaUrl } from "@/lib/types";
 import { listVehicles } from "@/lib/vehicles";
 import { voteTotals } from "@/lib/votes";
@@ -38,7 +39,13 @@ export default function VehiclesPage() {
                 const photo = mediaUrl(vehicle.photoPath);
                 return (
                   <tr key={vehicle.id}>
-                    <td>{photo ? <img className="thumb" src={photo} alt="" /> : "—"}</td>
+                    <td>
+                      {photo ? (
+                        <Image className="thumb" src={photo} alt="" width={144} height={96} sizes="72px" />
+                      ) : (
+                        "—"
+                      )}
+                    </td>
                     <td>
                       <a href={`/admin/vehicles/${vehicle.id}`}>
                         <strong>

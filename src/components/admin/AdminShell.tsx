@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { BrandMark } from "@/components/site/BrandMark";
 import { logout } from "@/server/actions";
 
 const links = [
@@ -18,7 +19,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     <div className="admin-shell">
       <aside className="admin-nav">
         <a href="/admin">
-          <img src="/brand/historias.png" alt="Historias de Autos" />
+          <BrandMark name="stories" alt="Historias de Autos en autoCity" sizes="168px" />
         </a>
         {links.map((link) => {
           const active = link.href === "/admin" ? pathname === "/admin" : pathname.startsWith(link.href);

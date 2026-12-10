@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { BrandMark } from "@/components/site/BrandMark";
 import { login } from "@/server/actions";
 
 function LoginForm() {
@@ -11,7 +12,7 @@ function LoginForm() {
   const [state, action, pending] = useActionState(login, null);
   return (
     <form className="login-card" action={action}>
-      <img className="login-mark" src="/brand/historias.png" alt="Historias de Autos" />
+      <BrandMark className="login-mark" name="stories" alt="Historias de Autos en autoCity" sizes="210px" />
       <h1>Administración</h1>
       <input type="hidden" name="next" value={next} />
       <label className="field">

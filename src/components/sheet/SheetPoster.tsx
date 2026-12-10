@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/site/BrandMark";
 import { findBrand } from "@/lib/brands";
 import { getCountry } from "@/lib/countries";
 import type { SheetData } from "@/lib/types";
@@ -158,7 +159,7 @@ export function SheetPoster({ data }: { data: SheetData }) {
       <div className={styles.flagCorner}>
         <img src={`/flags/${data.countryCode.toLowerCase()}.svg`} alt="" />
       </div>
-      <img className={styles.collectionLogo} src="/brand/historias.png" alt="Historias de Autos en autoCity" />
+      <BrandMark className={styles.collectionLogo} name="stories" alt="Historias de Autos en autoCity" sizes="640px" priority />
       <p className={styles.region}>{country?.region ?? ""}</p>
       <div className={styles.mapSlot}>
         <MapMark code={data.countryCode} />
@@ -217,7 +218,7 @@ export function SheetPoster({ data }: { data: SheetData }) {
       </section>
 
       <div className={styles.footerLines} />
-      <img className={styles.footerLogo} src="/brand/classiccars.png" alt="ClassicCars.cl" />
+      <BrandMark className={styles.footerLogo} name="classic" alt="ClassicCars.cl" sizes="360px" />
     </article>
   );
 }

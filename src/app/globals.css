@@ -57,8 +57,8 @@ button, input, textarea, select { font: inherit; }
   background: #f4f1ea;
 }
 
-.topbar img.mark-classic { height: 36px; width: auto; display: block; }
-.topbar img.mark-stories { height: 44px; width: auto; display: block; }
+.topbar img.mark-classic { height: 36px; width: auto; display: block; flex: none; }
+.topbar img.mark-stories { height: 58px; width: auto; display: block; flex: none; }
 
 .topnav {
   display: flex;
@@ -697,7 +697,7 @@ table.list th { font-size: 12px; letter-spacing: 0.08em; text-transform: upperca
   .topnav { justify-content: center; gap: 0; }
   .topnav a { font-size: 13px; padding: 8px 8px; }
   .topbar img.mark-classic { height: 28px; }
-  .topbar img.mark-stories { height: 36px; }
+  .topbar img.mark-stories { height: 42px; }
   .hero-band { padding: 32px 18px 28px; margin-top: 16px; }
   .login-card { padding: 28px 20px 24px; }
   .vehicle-hero { grid-template-columns: 1fr; }
