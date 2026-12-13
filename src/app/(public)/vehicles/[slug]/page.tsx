@@ -56,6 +56,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
           vote={
             <VoteDock
               vehicleId={vehicle.id}
+              slug={vehicle.slug}
               brand={vehicle.brand}
               model={vehicle.model}
               year={vehicle.year}

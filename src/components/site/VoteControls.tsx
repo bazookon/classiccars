@@ -1,10 +1,27 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef } from "react";
+import { trackVote } from "@/lib/utm";
 import { castVote, unlockEvent } from "@/server/actions";
 
-export function VoteButton({ vehicleId, selected }: { vehicleId: string; selected: boolean }) {
+export function VoteButton({
+  vehicleId,
+  slug,
+  source,
+  selected,
+}: {
+  vehicleId: string;
+  slug: string;
+  source: "inicio" | "ficha";
+  selected: boolean;
+}) {
   const [state, action, pending] = useActionState(castVote, null);
+  const sent = useRef<typeof state>(null);
+  useEffect(() => {
+    if (!state?.ok || sent.current === state) return;
+    sent.current = state;
+    trackVote(slug, source);
+  }, [state, slug, source]);
   return (
     <form action={action}>
       <input type="hidden" name="vehicleId" value={vehicleId} />
@@ -18,6 +35,7 @@ export function VoteButton({ vehicleId, selected }: { vehicleId: string; selecte
 
 export function VoteDock({
   vehicleId,
+  slug,
   brand,
   model,
   year,
@@ -28,6 +46,7 @@ export function VoteDock({
   hasVote,
 }: {
   vehicleId: string;
+  slug: string;
   brand: string;
   model: string;
   year: number;
@@ -60,7 +79,7 @@ export function VoteDock({
         </p>
       </div>
       {canVote ? (
-        <VoteButton vehicleId={vehicleId} selected={selected} />
+        <VoteButton vehicleId={vehicleId} slug={slug} source="ficha" selected={selected} />
       ) : (
         <button type="button" className="button primary" disabled aria-describedby="vote-note">
           Votar

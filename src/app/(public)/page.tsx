@@ -6,6 +6,7 @@ import { currentChoice, votingAccess } from "@/lib/access";
 import { findBrand } from "@/lib/brands";
 import { getCountry } from "@/lib/countries";
 import { listVehicles } from "@/lib/vehicles";
+import { fichaHref } from "@/lib/utm";
 import { voteTotals } from "@/lib/votes";
 
 export default async function HomePage() {
@@ -50,7 +51,8 @@ export default async function HomePage() {
             const selected = choice === vehicle.id;
             const brand = findBrand(vehicle.brand);
             const country = getCountry(vehicle.countryCode) ?? getCountry(brand?.countryCode);
-            const href = `/vehicles/${vehicle.slug}`;
+            const photoHref = fichaHref(vehicle.slug, "inicio", "foto");
+            const moreHref = fichaHref(vehicle.slug, "inicio", "ver-mas");
             const overview = vehicle.overview.trim();
             const flip = index % 2 === 1;
             const photo = (
@@ -69,7 +71,7 @@ export default async function HomePage() {
               >
                 <div className="brochure-sheet">
                   <div className="sheet-photo">
-                    <TransitionLink className="sheet-photo-link" href={href} types={["nav-forward"]}>
+                    <TransitionLink className="sheet-photo-link" href={photoHref} types={["nav-forward"]}>
                       <div className="brochure-frame">{photo ?? <span>{vehicle.brand.slice(0, 1)}</span>}</div>
                     </TransitionLink>
                   </div>
@@ -92,11 +94,13 @@ export default async function HomePage() {
                         )}
                       </div>
                       <div className="sheet-actions">
-                        <TransitionLink className="sheet-more" href={href} types={["nav-forward"]}>
+                        <TransitionLink className="sheet-more" href={moreHref} types={["nav-forward"]}>
                           Ver más
                         </TransitionLink>
                         {settings.showResults && <p className="card-count">{totals[vehicle.id] ?? 0} votos</p>}
-                        {access.open && access.unlocked && <VoteButton vehicleId={vehicle.id} selected={selected} />}
+                        {access.open && access.unlocked && (
+                          <VoteButton vehicleId={vehicle.id} slug={vehicle.slug} source="inicio" selected={selected} />
+                        )}
                       </div>
                     </div>
                     <p className={overview ? "sheet-overview" : "sheet-overview is-empty"}>
