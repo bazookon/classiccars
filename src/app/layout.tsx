@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Playfair_Display, Source_Serif_4 } from "next/font/google";
+import Script from "next/script";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -42,7 +43,14 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className={`${display.variable} ${serif.variable} ${ui.variable}`}>{children}</body>
+      <body className={`${display.variable} ${serif.variable} ${ui.variable}`}>
+        {children}
+        <Script
+          defer
+          src="https://umami.vendeme.app/script.js"
+          data-website-id="05f1ed55-8333-40e7-8a32-f57856eb4f26"
+        />
+      </body>
     </html>
   );
 }
