@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef } from "react";
-import { trackVote } from "@/lib/utm";
+import { trackEvent } from "@/lib/umami";
 import { castVote, unlockEvent } from "@/server/actions";
 
 export function VoteButton({
@@ -20,7 +20,7 @@ export function VoteButton({
   useEffect(() => {
     if (!state?.ok || sent.current === state) return;
     sent.current = state;
-    trackVote(slug, source);
+    trackEvent("voto", { vehiculo: slug, lugar: source });
   }, [state, slug, source]);
   return (
     <form action={action}>

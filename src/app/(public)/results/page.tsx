@@ -4,7 +4,6 @@ import { VehiclePhoto } from "@/components/site/VehiclePhoto";
 import { getCountry } from "@/lib/countries";
 import { getSettings } from "@/lib/settings";
 import { listVehicles } from "@/lib/vehicles";
-import { fichaHref } from "@/lib/utm";
 import { voteTotals } from "@/lib/votes";
 
 export const metadata = { title: "Resultados" };
@@ -40,12 +39,7 @@ export default function ResultsPage() {
             {ranked.map((vehicle, index) => {
               const votes = totals[vehicle.id] ?? 0;
               return (
-                <TransitionLink
-                  key={vehicle.id}
-                  className={vehicle.id === leader ? "rank-row leader" : "rank-row"}
-                  href={fichaHref(vehicle.slug, "resultados", "ranking")}
-                  types={["nav-forward"]}
-                >
+                <TransitionLink key={vehicle.id} className={vehicle.id === leader ? "rank-row leader" : "rank-row"} href={`/vehicles/${vehicle.slug}`} types={["nav-forward"]}>
                   <b>{index + 1}</b>
                   <span className="rank-photo">
                     <VehiclePhoto

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { VehicleArticle } from "@/components/site/VehicleArticle";
 import { DirectionalTransition } from "@/components/site/DirectionalTransition";
+import { TrackView } from "@/components/site/TrackView";
 import { TransitionLink } from "@/components/site/TransitionLink";
 import { EventCodeForm, VoteDock } from "@/components/site/VoteControls";
 import { currentChoice, votingAccess } from "@/lib/access";
@@ -46,6 +47,7 @@ export default async function VehiclePage({ params }: { params: Promise<{ slug: 
 
   return (
     <DirectionalTransition>
+      <TrackView slug={vehicle.slug} />
       <main className="site-main vehicle-page">
         <TransitionLink className="back-link" href="/" types={["nav-back"]}>
           ← Exhibición
